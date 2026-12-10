@@ -326,7 +326,7 @@
                 </div>
                 <div class="download-links">
                     <a class="secondary-button" href="kurs-python.zip" download>Pobierz cały kurs · ZIP</a>
-                    <span>12 kart · 96 zadań na lekcji + 24 po lekcji</span>
+                    <span>${Number(course.meta.lessonCount)} kart · ${Number(course.meta.taskCount)} zadań</span>
                 </div>
             </div>`;
     }

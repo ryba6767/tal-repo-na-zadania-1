@@ -1,12 +1,14 @@
 # Python — programowanie do matury rozszerzonej
 
-Kurs obejmuje 12 podstawowych kart pracy oraz dodatkowy wariant 05a dla uczniów znających podstawy Pythona. Początkowe lekcje są powtórzeniem, a kolejne rozwijają umiejętności potrzebne w zadaniach maturalnych. Prowadzący: por. Jakub GRĄTKIEWICZ · jakub.gratkiewicz@wat.edu.pl.
+Kurs obejmuje 11 podstawowych kart pracy oraz dodatkowy wariant 05a dla uczniów znających podstawy Pythona. Początkowe lekcje są powtórzeniem, a kolejne rozwijają umiejętności potrzebne w zadaniach maturalnych. Prowadzący: por. Jakub GRĄTKIEWICZ · jakub.gratkiewicz@wat.edu.pl.
 
 Zacznij od [organizacji i zasad zajęć](00_organizacja_i_zasady_zajec.md). Nie ma sprawdzianów: oceniane są zadania, odpowiedzi dotyczące zadań, kartkówki i aktywność. Każda kartkówka poprzedza część dydaktyczną i trwa 10 minut. Karty nie zawierają szacunków czasu wykonania ćwiczeń.
 
 ## Lekcje
 
-Każda lekcja ma osobny folder, własny notatnik `karta_pracy.ipynb` i potrzebne dane obok niego. Liczba zadań zależy od karty. Karty 05, 08, 10 i 12 zawierają zadania maturalne oraz puste komórki na kod pod każdym podpunktem. Służą samodzielnemu sprawdzeniu wiadomości, bez dodatkowych ćwiczeń, podpowiedzi i pracy domowej. Poprzedzające je karty przygotowują do rozwiązania tych zadań. Karta 05a jest analogicznym wariantem „Parzysty skrót” z nowymi danymi. W pozostałych kartach zadania do samodzielnego wykonania są wskazane w osobnej sekcji. Pytania do powtórzenia w kartach nie są zestawami kartkówek.
+Każda lekcja ma osobny folder, własny notatnik `karta_pracy.ipynb` i potrzebne dane obok niego. Liczba zadań zależy od karty. Karty 05, 08 i 12 zawierają zadania maturalne oraz puste komórki na kod pod każdym podpunktem. Służą samodzielnemu sprawdzeniu wiadomości, bez dodatkowych ćwiczeń, podpowiedzi i pracy domowej. Poprzedzające je karty przygotowują do rozwiązania tych zadań. Karta 05a jest analogicznym wariantem „Parzysty skrót” z nowymi danymi. W pozostałych kartach zadania do samodzielnego wykonania są wskazane w osobnej sekcji. Pytania do powtórzenia w kartach nie są zestawami kartkówek.
+
+Zachowano dotychczasowe numery kart: po 09 następują 11 i 12. Dawna karta 10 została włączona do karty 12, która obejmuje oba zadania programistyczne z matury 2025 — „Zapis symboliczny” i „Dron”, razem 17 pkt.
 
 | Nr | Karta pracy | Zakres |
 |---:|---|---|
@@ -20,11 +22,10 @@ Każda lekcja ma osobny folder, własny notatnik `karta_pracy.ipynb` i potrzebne
 | 7 | [Sumy prefiksowe i fragmenty](07_sumy_prefiksowe_i_fragmenty/karta_pracy.ipynb) | Granice, złożoność, średnie i remisy |
 | 8 | [Matura 2024 — Liczby](08_matura_2024_zadanie_4_liczby/karta_pracy.ipynb) | Zadanie 4.1–4.4, dane przykładowe i pełne |
 | 9 | [Napisy, system trójkowy i siatki](09_napisy_system_trojkowy_i_siatki/karta_pracy.ipynb) | Systemy 2/3/8/16, palindromy i bloki 3×3 |
-| 10 | [Matura 2025 — Zapis symboliczny](10_matura_2025_zadanie_2_zapis_symboliczny/karta_pracy.ipynb) | Zadanie 2.1–2.4 i samodzielny zapis wyników |
 | 11 | [Wektory, punkty i geometria](11_nwd_ruch_i_geometria/karta_pracy.ipynb) | Trasa z pliku, NWD, wnętrze i środek odcinka |
-| 12 | [Matura 2025 — Dron](12_matura_2025_zadanie_3_dron/karta_pracy.ipynb) | Zadanie 3.1–3.2 i obrona całego rozwiązania |
+| 12 | [Matura 2025 — Zapis symboliczny i Dron](12_matura_2025_zadania_2_i_3/karta_pracy.ipynb) | Zadania 2.1–2.4 i 3.1–3.2; razem 17 pkt |
 
-Oryginalne zadania CKE są wyraźnie oznaczone rokiem, numerem i symbolem arkusza. Na kartach 5, 8, 10 i 12 PDF odpowiedniego arkusza znajduje się także w folderze lekcji. Kurs obejmuje cztery zadania programistyczne z arkuszy 2024 i 2025; nie obejmuje ich części bazodanowej i arkusza kalkulacyjnego.
+Oryginalne zadania CKE są wyraźnie oznaczone rokiem, numerem i symbolem arkusza. Na kartach 5, 8 i 12 PDF odpowiedniego arkusza znajduje się także w folderze lekcji. Kurs obejmuje cztery zadania programistyczne z arkuszy 2024 i 2025; nie obejmuje ich części bazodanowej i arkusza kalkulacyjnego.
 
 ## Jak pracować
 
@@ -40,18 +41,20 @@ Podane małe przykłady pokazują narzędzia; nie wczytują plików zadaniowych 
 
 ## Prezentacja i materiały prowadzącego
 
-Gotowa prezentacja jest w sąsiednim folderze `prezentacja-python`. Zawiera lekcję 0 z zasadami oraz lekcje 1–12. Nawigacja: **←/→ między lekcjami, ↑/↓ między elementami**. Karty, slajdy, druk i paczki pobierane ze strony nie zawierają rozwiązań zadań ani zestawów kartkówek.
+Prezentacja generowana w sąsiednim folderze `prezentacja-python` zawiera lekcję 0 z zasadami oraz karty 01–09, 11 i 12. Nawigacja: **←/→ między lekcjami, ↑/↓ między elementami**. Karty, slajdy, druk i paczki pobierane ze strony nie zawierają rozwiązań zadań ani zestawów kartkówek.
 
 W pełnym lokalnym projekcie folder `materialy-prowadzacego` zawiera:
 
 - `kartkowki_01-12.md` — 12 zestawów po trzy pytania oraz klucz odpowiedzi w jednym pliku;
-- 12 katalogów z notatnikami `rozwiazania.ipynb`, danymi i aktywnymi testami.
+- katalogi z notatnikami `rozwiazania.ipynb`, danymi i aktywnymi testami; wspólna karta 12 obejmuje obie części matury 2025.
 
 Materiały prowadzącego nie są dołączane do publicznych paczek. **Na GitHub Pages publikuj wyłącznie folder `prezentacja-python`, nie cały lokalny projekt.** Paczka ucznia nie zawiera kluczy ani narzędzi do regenerowania kursu.
 
 ## Aktualizacja pełnego projektu
 
 Treść źródłowa jest w `scripts/content`, teksty CKE w `tresci-maturalne`, a oryginalne dane do kopiowania w `dane`. Źródłowe arkusze i wcześniejsze kody C++ zachowano lokalnie w `materialy-zrodlowe`; kody C++ nie są publikowane.
+
+Skrócone karty 07, 09 i 11 mają odpowiednio 6, 4 i 6 zadań. Ich aktualne polecenia i wybór ćwiczeń są zapisane w `scripts/content/reduced_tasks.json`, a zależności wzorców prowadzącego w `reduced_cards.py`. Generator zachowuje te liczby oraz podział na zadania na lekcji i jedno zadanie samodzielne.
 
 Po zmianie treści uruchom z katalogu pełnego kursu:
 
@@ -60,6 +63,12 @@ python3 scripts/build-course.py
 ```
 
 Generator odświeża foldery lekcji, materiały prowadzącego, slajdy i paczki ucznia. Nie edytuj ręcznie wygenerowanych kopii w prezentacji. Zachowaj własne prace uczniów w oddzielnych kopiach — regenerowanie nadpisuje szablony kart.
+
+Samą połączoną kartę 12, jej dane i zgodność z generatorem można sprawdzić bez regenerowania pozostałych materiałów:
+
+```text
+python3 scripts/check-matura-2025.py
+```
 
 Weryfikacja wymaga `nbformat`, `nbclient` i `ipykernel`:
 
@@ -70,4 +79,4 @@ python scripts/verify-course.py
 
 Testy sprawdzają osobne katalogi i jądra, algorytmy, pliki wynikowe oraz brak kluczy w publicznych plikach. Pracują w katalogach tymczasowych, nie zmieniając prac uczniów.
 
-Karty maturalne 08, 10 i 12 generator upraszcza modułem `scripts/content/matura_cards.py`: zachowuje treść CKE i dodaje pustą komórkę na kod po każdym podpunkcie. Dane wejściowe i przykłady z arkusza pozostają częścią zadania.
+Kartę maturalną 08 i wspólną kartę 12 generator przygotowuje modułem `scripts/content/matura_cards.py`: zachowuje treść CKE i dodaje pustą komórkę na kod po każdym podpunkcie. Zadania 2 i 3 z matury 2025 trafiają do jednego folderu `12_matura_2025_zadania_2_i_3`; osobna karta 10 nie jest generowana. Dane wejściowe i przykłady z arkusza pozostają częścią zadania.

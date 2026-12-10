@@ -1,0 +1,118 @@
+{
+  "7": {
+    "selection": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "class_tasks": 5,
+    "theory_before": [
+      1,
+      2,
+      5
+    ],
+    "tasks": [
+      {
+        "title": "Końce fragmentu",
+        "prompt": "Napisz funkcję `opis(a, l, r)`, która opisze wskazany **spójny fragment listy** `a`. Spójny fragment tworzą elementy stojące obok siebie — nie wolno pomijać żadnego elementu pomiędzy jego początkiem a końcem.\n\nArgumenty `l` i `r` są indeksami liczonymi od 0. Fragment zaczyna się na indeksie `l` i kończy **przed indeksem `r`**. Możesz przyjąć, że `0 <= l <= r <= len(a)`. Gdy `r == len(a)`, fragment sięga do końca listy. Gdy `l == r`, jest pusty.\n\nFunkcja ma **zwrócić krotkę `(lista_elementow_fragmentu, dlugosc, suma)`**. Jej pierwszy element to nowa lista wybranych liczb, drugi — ich liczba, a trzeci — ich suma. Nie zmieniaj listy `a`. Dla pustego fragmentu zwróć `([], 0, 0)`.\n\n**Przykład:** dla `a = [6, 2, 9, 4]`, `l = 1` i `r = 3` wybieramy liczby o indeksach 1 i 2, czyli `[2, 9]`. Funkcja ma zwrócić `([2, 9], 2, 11)`. Liczba 4 ma indeks 3, dlatego nie należy do tego fragmentu.\n\nWyświetl wyniki dla tej samej listy i granic `(1, 3)`, `(2, 2)` oraz `(0, 4)`. Wskaż, który przypadek opisuje pusty fragment, a który całą listę."
+      },
+      {
+        "title": "Budowa prefiksów",
+        "prompt": "Napisz funkcję `prefiksy(a)`, która dla listy liczb `a` przygotuje **listę sum kolejnych początków tej listy**. Suma prefiksowa dla indeksu `i` oznacza sumę pierwszych `i` elementów wejścia, a nie sumę elementów do indeksu `i` włącznie.\n\nFunkcja ma **zwrócić nową listę długości `len(a) + 1`**. Na indeksie 0 ma znajdować się 0 — suma pustego początku. Na indeksie 1 ma być pierwszy element wejścia, na indeksie 2 suma dwóch pierwszych elementów, i tak dalej. Ostatni element wyniku to suma całej listy. Dla pustej listy zwróć `[0]`.\n\n**Przykład:** `prefiksy([2, 5, 1])` ma zwrócić `[0, 2, 7, 8]`. Są to kolejno sumy zera, jednego, dwóch i trzech elementów. Liczba 7 oznacza tutaj sumę `2 + 5`, a nie wartość elementu wejściowego o indeksie 2.\n\nWyświetl wyniki dla `[3, 1, 8]` i `[]`. W komentarzu opisz znaczenie pierwszego i ostatniego elementu zwróconej listy."
+      },
+      {
+        "title": "Odpowiadanie na zapytania",
+        "prompt": "Napisz funkcję `sumy_fragmentow(a, zapytania)`, która obliczy sumy kilku wskazanych fragmentów tej samej listy `a`. Argument `zapytania` jest listą par `(l, r)`. Każda para opisuje fragment od indeksu `l` włącznie do indeksu `r` wyłącznie, tak samo jak w zadaniu 1. Możesz przyjąć, że wszystkie granice spełniają `0 <= l <= r <= len(a)`.\n\nFunkcja ma **zwrócić listę sum w takiej samej kolejności jak zapytania**. Jednej parze granic odpowiada jedna liczba w wyniku. Nie zwracaj list wybranych fragmentów. Pusty fragment ma sumę 0, a pusta lista zapytań ma dać wynik `[]`.\n\nPrzygotuj sumy prefiksowe **tylko raz dla całej listy `a`**. Następnie każda odpowiedź ma wymagać stałej liczby działań, niezależnej od długości wskazanego fragmentu. Nie sumuj ponownie elementów dla każdego zapytania. Możesz wykorzystać funkcję z zadania 2.\n\n**Przykład:** dla `a = [2, 5, 1, 4]` i zapytań `[(1, 3), (2, 2)]` wynikiem jest `[6, 0]`. Pierwszy fragment zawiera liczby 5 i 1, a drugi jest pusty.\n\nWyświetl wynik dla `[3, 1, 8, 2]` i zapytań `[(0, 4), (1, 3), (2, 2)]`."
+      },
+      {
+        "title": "Najlepsze stałe okno",
+        "prompt": "Napisz funkcję `stale_okno(a, k)`, która wybierze **fragment dokładnie `k` kolejnych elementów listy o największej sumie**. Lista `a` zawiera liczby całkowite, także ujemne. Możesz przyjąć, że `1 <= k <= len(a)`.\n\nWybierasz sąsiadujące elementy w ich pierwotnej kolejności, a nie `k` dowolnych największych liczb z listy. Jeżeli kilka okien ma taką samą największą sumę, wybierz to, które zaczyna się najwcześniej.\n\nFunkcja ma **zwrócić parę `(najwieksza_suma, indeks_poczatku)`**. Indeks początku liczymy od 0. Pierwszy element wyniku jest sumą wybranych liczb, a drugi ich położeniem — nie wartością pierwszej liczby okna.\n\n**Przykład:** dla `[4, 1, 6, 2]` i `k = 2` kolejne okna mają sumy 5, 7 i 8. Najlepszy fragment to `[6, 2]`, zaczynający się na indeksie 2, więc funkcja ma zwrócić `(8, 2)`.\n\nWyświetl wynik dla `[1, 8, 9, 2, 10]` i `k = 2`. Sprawdź także listę `[-4, -2, -7]` przy `k = 2` oraz remis dla `[5, 5, 5]` przy `k = 2`."
+      },
+      {
+        "title": "Wszystkie długości od minimum",
+        "prompt": "Napisz funkcję `najlepszy(a, k)`, która wybierze **spójny fragment o największej średniej arytmetycznej**. Lista `a` zawiera liczby całkowite, także ujemne, a `k` oznacza najmniejszą dopuszczalną długość. Możesz przyjąć, że `1 <= k <= len(a)`.\n\nRozpatruj fragmenty długości **co najmniej `k`**, czyli także `k + 1`, `k + 2` i większe, aż do długości całej listy. Nie ograniczaj się do okien długości dokładnie `k`. Każdy fragment musi składać się z kolejnych elementów w ich pierwotnej kolejności.\n\nJeżeli kilka fragmentów ma taką samą największą średnią, wybierz ten z wcześniejszym początkiem. Jeżeli ich początki również są takie same, wybierz krótszy fragment.\n\nFunkcja ma **zwrócić krotkę `(suma, dlugosc, indeks_poczatku)`**. Pierwszy element to suma liczb wybranego fragmentu, drugi — ich liczba, a trzeci — indeks pierwszego elementu, liczony od 0. Nie zwracaj w pierwszym miejscu średniej ani w trzecim wartości pierwszej liczby. Użyj sum prefiksowych i dokładnego porównywania średnich, omówionego w części dydaktycznej.\n\n**Przykład:** dla `[8, 0, 8]` i `k = 2` oba okna długości 2 mają średnią 4. Cała lista ma średnią `16/3`, która jest większa. Wynikiem jest zatem `(16, 3, 0)` — najlepszy fragment nie musi mieć najmniejszej dopuszczalnej długości.\n\nWyświetl wynik dla `[9, 1, 9]` i `k = 2`."
+      },
+      {
+        "title": "Najlepszy fragment z pliku",
+        "prompt": "Przygotuj program, który sam odczyta plik **`fragmenty-trening.txt`** znajdujący się obok notatnika. Plik zawiera liczby całkowite rozdzielone odstępami. Zamień je na liczby typu `int` i zapisz w liście **`ciag_z_pliku`**, zachowując kolejność.\n\nUżyj funkcji `najlepszy(a, k)` z zadania 5, aby dla **`k = 2`** wybrać spójny fragment o największej średniej. Obowiązują te same zasady remisu: wcześniejszy początek, a przy tym samym początku krótszy fragment.\n\nZwróconą krotkę `(suma, dlugosc, indeks_poczatku)` przypisz do **`wynik_z_pliku`** i wyświetl. Zapisz te same trzy liczby w **jednym wierszu pliku `wyniki-trening.txt`**, rozdzielone pojedynczymi spacjami. Indeks początku licz od 0. Nie dodawaj nagłówka ani nawiasów; w pierwszym miejscu zapisz sumę, nie średnią.\n\n**Przykład:** dla listy `[4, 4, 4]` i `k = 2` wygrywa pierwszy fragment `[4, 4]`. Wszystkie średnie są równe, więc wybieramy najwcześniejszy początek i krótszy fragment. Wynik to `(8, 2, 0)`, a wiersz pliku miałby postać `8 2 0`.\n\nWłaściwą odpowiedź oblicz z pliku, a nie z przykładu. Nie wpisuj zawartości pliku do kodu i nie nadpisuj danych wejściowych."
+      }
+    ]
+  },
+  "9": {
+    "selection": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "class_tasks": 3,
+    "theory_before": [
+      1,
+      1,
+      3
+    ],
+    "tasks": [
+      {
+        "title": "Zapis symboliczny na liczbę",
+        "prompt": "W systemie trójkowym występują cyfry 0, 1 i 2. W naszych danych zapisujemy je symbolami: **`o` oznacza 0, `+` oznacza 1, a `*` oznacza 2**. Symbol `o` jest małą literą, nie cyfrą 0.\n\nNapisz funkcję `dekoduj(s)`, która obliczy **wartość całej liczby zapisanej w ten sposób**. Argument `s` jest niepustym napisem złożonym wyłącznie z tych trzech symboli. Mogą w nim występować zera wiodące, czyli początkowe symbole `o`.\n\nFunkcja ma **zwrócić jedną liczbę całkowitą typu `int`**. Zastosuj metodę Hornera, omówioną w części dydaktycznej: odczytuj zapis od lewej do prawej, uwzględniając wartość każdego symbolu i jego położenie. Początkowe zera nie zmieniają wartości liczby.\n\n**Przykład:** napis `\"*+o\"` przedstawia cyfry `210` w systemie trójkowym. Jego wartość wynosi `2 · 9 + 1 · 3 + 0 = 21`, zatem funkcja ma zwrócić `21`. Samo dodanie wartości symboli dałoby 3 i byłoby błędem.\n\nWyświetl wyniki dla `\"+o*\"`, `\"oo+o*\"` i `\"ooo\"`. Wyjaśnij w komentarzu, dlaczego pierwsze dwa wywołania powinny dać tę samą wartość."
+      },
+      {
+        "title": "Liczba na zapis symboliczny",
+        "prompt": "Napisz funkcję `koduj(n)`, która wykona przekształcenie odwrotne do funkcji z zadania 1. Argument `n` jest **nieujemną liczbą całkowitą**, a wynikiem ma być jej zapis w systemie trójkowym z symbolami `o`, `+` i `*` zamiast cyfr 0, 1 i 2.\n\nFunkcja ma **zwrócić napis przedstawiający dokładnie wartość `n`**. Dla zera zwróć pojedyncze `\"o\"`. Dla liczb dodatnich zapis nie może zaczynać się od `o`, czyli nie może zawierać zer wiodących. Zera wewnątrz lub na końcu zapisu pozostają na swoich miejscach. Nie ograniczaj długości wyniku do liczby znaków użytej w przykładach.\n\n**Przykład:** liczba dziesiętna 7 ma zapis trójkowy `21`, więc funkcja ma zwrócić `\"*+\"`. Napis `\"o*+\"` przedstawiałby tę samą wartość, lecz zawierałby zbędne zero na początku.\n\nWyświetl zapisy liczb 0, 5, 26 i 100. Dla jednego dodatniego wyniku ręcznie oblicz wartość na podstawie pozycji symboli. Sprawdź również za pomocą własnej funkcji `dekoduj`, czy otrzymujesz liczbę wejściową."
+      },
+      {
+        "title": "Wszystkie jednolite bloki i ich środki",
+        "prompt": "Napisz funkcję `kwadraty(wiersze)`, która znajdzie **wszystkie jednolite bloki 3×3 w całej siatce**. Argument `wiersze` jest listą napisów opisujących kolejne wiersze prostokątnej siatki z symboli `o`, `+` i `*`. Wszystkie napisy mają tę samą długość.\n\nBlok jest jednolity, gdy wszystkie jego dziewięć pól zawiera ten sam symbol. Sprawdzanie bloku zapisz wewnątrz funkcji `kwadraty`; nie musisz pisać osobnej funkcji pomocniczej. Każdy blok sprawdzaj osobno. Bloki mogą się częściowo pokrywać, a nawet mieć wspólne całe wiersze lub kolumny. Nadal są różnymi blokami, jeśli zajmują inne położenia. Sprawdź także bloki przy dolnej i prawej krawędzi siatki.\n\nFunkcja ma **zwrócić listę par `(numer_wiersza, numer_kolumny)` opisujących środkowe pola znalezionych bloków**. Oba numery w wyniku liczymy **od 1**, tak jak w zadaniu maturalnym. Zwracamy środek, nie lewy górny róg. Uporządkuj wyniki od góry do dołu, a w tym samym wierszu od lewej do prawej. Jeśli nie ma pasującego bloku albo siatka jest pusta lub zbyt mała, zwróć `[]`.\n\n**Przykład:** siatka `[\"+++++\", \"+++++\", \"+++++\"]` zawiera trzy jednolite bloki 3×3. Ich środkowe pola mają współrzędne `(2, 2)`, `(2, 3)` i `(2, 4)`, więc wynikiem jest `[(2, 2), (2, 3), (2, 4)]`.\n\nWyświetl wyniki dla `[\"oooo\", \"oooo\", \"oooo\"]`, `[\"oo\", \"oo\"]` i `[]`. Dla pierwszej siatki wyświetl również liczbę znalezionych bloków."
+      },
+      {
+        "title": "Raport z pliku symboli",
+        "prompt": "Samodzielnie odczytaj plik **`symbole-trening.txt`** znajdujący się obok notatnika. Każdy wiersz jest niepustym napisem z symboli `o`, `+`, `*`, a wszystkie napisy mają tę samą długość. Usuń znaki końca wiersza, zachowując kolejność, powtórzenia i początkowe symbole `o`.\n\nKażdy napis oznacza liczbę trójkową, a wszystkie wiersze razem tworzą siatkę znaków. Przygotuj słownik **`raport`** z czterema wpisami:\n\n- **`palindromy`** — lista napisów, które czytane od lewej i od prawej są takie same; zachowaj ich kolejność i powtórzenia, także początkowe `o`;\n- **`kwadraty`** — lista środków jednolitych bloków 3×3, obliczona funkcją z zadania 3;\n- **`maksimum`** — para `(wartosc, oryginalny_napis)` dla największej wartości liczbowej. Przy remisie wybierz pierwszy napis z pliku i zachowaj jego oryginalną postać;\n- **`suma`** — para `(wartosc_sumy, zapis_symboliczny_sumy)`. Zsumuj wartości wszystkich wierszy i zapisz tę samą sumę symbolami za pomocą funkcji `koduj`.\n\nWykorzystaj funkcje z zadań 1–3. Sprawdzanie palindromów i wybór maksimum możesz zapisać bezpośrednio w programie; nie musisz tworzyć dodatkowych funkcji. Wyświetl słownik i zapisz obok notatnika plik **`wyniki-trening.txt`** z dokładnie czterema wierszami:\n\n1. `palindromy: ` i lista napisów w notacji Pythona;\n2. `kwadraty: ` i lista par współrzędnych w notacji Pythona;\n3. `maksimum: `, wartość dziesiętna i oryginalny napis, rozdzielone spacją;\n4. `suma: `, wartość dziesiętna sumy i jej zapis symboliczny, rozdzielone spacją.\n\nDla pustej listy palindromów lub bloków zapisz `[]`.\n\n**Przykład:** dla danych `[\"+++\", \"+++\", \"+++\"]` każdy napis jest palindromem i oznacza 13. Siatka ma jeden jednolity blok o środku `(2, 2)`. Suma wynosi 39 i ma zapis `\"+++o\"`. Plik wyglądałby tak:\n\n```text\npalindromy: ['+++', '+++', '+++']\nkwadraty: [(2, 2)]\nmaksimum: 13 +++\nsuma: 39 +++o\n```\n\nWłaściwy raport oblicz z pliku, a nie z przykładu. Nie nadpisuj pliku wejściowego."
+      }
+    ]
+  },
+  "11": {
+    "selection": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "class_tasks": 5,
+    "theory_before": [
+      1,
+      2,
+      4
+    ],
+    "tasks": [
+      {
+        "title": "Cała trasa",
+        "prompt": "Napisz funkcję `trasa(ruchy)`, która odtworzy **położenie obiektu po każdym kolejnym ruchu**. Argument `ruchy` jest listą par `(dx, dy)` o całkowitych składowych, podanych w kolejności ich wykonywania. Obiekt rozpoczyna ruch w punkcie `(0, 0)`.\n\nKażdy ruch wykonujemy z miejsca osiągniętego po poprzednim ruchu. Współrzędne zmieniają się więc narastająco.\n\nFunkcja ma **zwrócić listę punktów `(x, y)`**, po jednym na każdy wykonany ruch. Zachowaj ich kolejność. Nie dodawaj osobnego punktu startowego przed pierwszym wynikiem: długość listy wynikowej ma być równa liczbie ruchów. Jeżeli któryś ruch doprowadzi z powrotem do `(0, 0)`, taki osiągnięty punkt również umieść w wyniku. Dla pustej listy ruchów zwróć `[]`.\n\n**Przykład:** dla `[(2, 1), (3, -1)]` pierwszy ruch prowadzi do `(2, 1)`, a drugi — z tego miejsca do `(5, 0)`. Wynikiem jest `[(2, 1), (5, 0)]`.\n\nWyświetl trasę dla `[(3, 2), (2, 4), (5, -6)]` oraz dla `[]`. Dla pierwszej listy narysuj lub opisz kolejne osiągnięte punkty."
+      },
+      {
+        "title": "Czy punkt leży wewnątrz kwadratu?",
+        "prompt": "Napisz funkcję `wewnatrz(punkt, bok=5000)`, która sprawdzi, **czy punkt leży we wnętrzu kwadratu, z wyłączeniem jego brzegu**. Argument `punkt` jest parą całkowitych współrzędnych `(x, y)`, a `bok` jest dodatnią długością boku. Jeśli nie podasz drugiego argumentu, funkcja ma przyjąć `bok = 5000`.\n\nKwadrat ma wierzchołki `(0, 0)`, `(bok, 0)`, `(bok, bok)` i `(0, bok)`. Wnętrze obejmuje wszystkie punkty pomiędzy jego bokami. Punkty na bokach i wierzchołkach nie należą do wnętrza.\n\nFunkcja ma **zwrócić `True` dla punktu wewnątrz** oraz **`False` dla punktu na brzegu lub poza kwadratem**. Obie współrzędne muszą spełniać warunek przynależności do wnętrza.\n\n**Przykład:** dla `bok = 4` punkt `(1, 3)` leży wewnątrz i daje `True`. Punkt `(4, 2)` leży na prawej krawędzi, a `(5, 2)` poza kwadratem — oba dają `False`.\n\nPrzy `bok = 5000` wyświetl wyniki dla trzech punktów: `(1, 1)`, `(5000, 1)` i `(5001, 1)`. Przy każdym opisz, czy leży wewnątrz, na brzegu, czy poza kwadratem."
+      },
+      {
+        "title": "NWD przesunięć",
+        "prompt": "Napisz własną funkcję `nwd(a, b)`, która zwróci **nieujemny największy wspólny dzielnik wartości bezwzględnych dwóch liczb całkowitych**. Argumenty mogą być dodatnie, ujemne lub równe zeru. Przyjmij `NWD(a, 0) = abs(a)` oraz `NWD(0, 0) = 0`.\n\nNastępnie napisz funkcję `ile_nwd(ruchy)`. Argument `ruchy` jest listą par `(dx, dy)`. Funkcja ma **zwrócić liczbę ruchów, dla których `NWD(abs(dx), abs(dy))` jest większe od 1**. Wykorzystaj swoją funkcję `nwd`. Każde wystąpienie ruchu sprawdzaj osobno, także jeśli taka sama para pojawia się kilka razy. Dla pustej listy zwróć 0.\n\nW tym zadaniu badamy składowe pojedynczego przesunięcia. Do NWD przekazujemy wartości związane z `dx` i `dy`, a nie współrzędne położenia osiągniętego po kilku ruchach.\n\n**Przykład:** ruch `(8, -12)` spełnia warunek, bo NWD(8, 12) = 4. Ruch `(3, 2)` go nie spełnia, bo NWD wynosi 1. Ruch `(6, 0)` również zostaje policzony: NWD(6, 0) = 6. Para `(0, 0)` nie spełnia warunku.\n\nWyświetl wynik dla `[(12, -18), (7, 0), (5, 3)]` oraz dla `[]`. Sprawdź też osobno, co Twoja funkcja `nwd` zwraca dla `(0, 0)`."
+      },
+      {
+        "title": "Środek o całkowitych współrzędnych",
+        "prompt": "Napisz funkcję `srodek_calkowity(a, c)`, która wyznaczy środek odcinka o końcach `a` i `c` **tylko wtedy, gdy obie współrzędne środka są liczbami całkowitymi**. Argumenty są parami całkowitych współrzędnych `(x, y)`.\n\nFunkcja ma **zwrócić parę `(x_srodka, y_srodka)` złożoną z dwóch liczb typu `int`** albo **`None`**, jeśli choć jedna współrzędna dokładnego środka nie jest całkowita. Nie zastępuj niecałkowitego środka punktem otrzymanym przez zaokrąglenie lub obcięcie części ułamkowej.\n\nW tym zadaniu obliczasz położenie środka na podstawie końców odcinka. Nie sprawdzasz jeszcze, czy taki punkt znajduje się na jakiejś liście danych.\n\n**Przykład:** dla `(0, 0)` i `(4, 2)` wynikiem jest `(2, 1)`. Dla `(0, 0)` i `(3, 2)` dokładny środek ma współrzędne `(1.5, 1)`, więc funkcja ma zwrócić `None`.\n\nWyświetl wyniki dla obu par z przykładu oraz dla końców `(-3, -1)` i `(-1, 3)`."
+      },
+      {
+        "title": "Wszystkie trójki ze środkiem odcinka",
+        "prompt": "Napisz funkcję `trojki(punkty)`, która znajdzie **wszystkie trójki różnych punktów `(A, M, C)`, w których `M` jest środkiem odcinka `AC`**. Argument `punkty` jest listą różnych par całkowitych współrzędnych. Lista jest już uporządkowana według ściśle rosnącej współrzędnej `x`.\n\nKażdy z trzech punktów musi występować w danych. Punkty trójki nie muszą leżeć obok siebie na liście. Samo obliczenie środka dwóch końców nie oznacza jeszcze znalezienia trójki — obliczony środek musi być jednym z podanych punktów.\n\nFunkcja ma **zwrócić listę trójek `(A, M, C)`**, w których każdy element jest punktem `(x, y)`. Końce ustaw tak, aby współrzędna `x` punktu `A` była mniejsza niż współrzędna `x` punktu `C`. Każdą trójkę umieść w wyniku tylko raz; odwrócone końce nie tworzą nowej trójki. Kolejność różnych trójek w liście wynikowej nie ma znaczenia. Jeśli żadna trójka nie pasuje lub punktów jest mniej niż trzy, zwróć `[]`.\n\nWykorzystaj zbiór punktów do sprawdzania, czy środek występuje w danych. Rozwiązanie ma mieć oczekiwany koszt O(n²), gdzie `n` jest liczbą punktów. Możesz wykorzystać funkcję `srodek_calkowity` z zadania 4.\n\n**Przykład:** dla `[(0, 0), (1, 5), (2, 2), (4, 4)]` wynikiem jest `[((0, 0), (2, 2), (4, 4))]`. Punkt `(2, 2)` jest środkiem odcinka od `(0, 0)` do `(4, 4)`, choć te trzy punkty nie są trzema kolejnymi elementami listy.\n\nWyświetl wynik dla listy z przykładu oraz dla `[(0, 0), (2, 2), (4, 4), (6, 6)]`. Sprawdź również pustą listę."
+      },
+      {
+        "title": "Raport trasy z pliku",
+        "prompt": "Samodzielnie odczytaj plik **`ruchy-trening.txt`**. Każdy wiersz zawiera dwie liczby całkowite `dx dy`, rozdzielone odstępami. Są to przesunięcia, nie gotowe położenia. Każde `dx` jest dodatnie; `dy` może być dodatnie, ujemne lub zerowe. Zapisz ruchy, w kolejności pliku i z powtórzeniami, w liście **`ruchy_z_pliku`**. Start to `(0, 0)`.\n\nNapisz funkcję `raport(ruchy, bok)`, która zwróci **krotkę `(liczba_ruchow_z_nwd_wiekszym_od_1, liczba_punktow_wewnatrz, lista_trojek)`**. Użyj własnych funkcji z zadań 1–5:\n\n- pierwsza część zlicza **ruchy**, których składowe mają NWD wartości bezwzględnych większe od 1;\n- druga zlicza **osiągnięte punkty** we wnętrzu kwadratu od `(0, 0)` do `(bok, bok)`, bez brzegu i bez osobno dodawanego startu;\n- trzecia zawiera wszystkie trójki osiągniętych punktów, w których środkowy jest środkiem odcinka łączącego dwa pozostałe.\n\nDla danych z pliku przyjmij **`bok = 10`**. Wynik zapisz w **`raport_z_pliku`** i wyświetl. W pliku **`wyniki-trening.txt`** zapisz dokładnie trzy wiersze: liczbę ruchów spełniających warunek NWD, liczbę punktów wewnątrz oraz listę trójek w notacji Pythona. Jeśli trójek nie ma, ostatni wiersz ma zawierać `[]`. Nie dodawaj podpisów.\n\n**Przykład:** ruchy `[(1, 2), (2, 2), (2, 2)]` prowadzą do punktów `(1, 2)`, `(3, 4)`, `(5, 6)`. Dwa ruchy mają NWD większe od 1. Dla boku 6 dwa punkty są wewnątrz, a trzeci na brzegu. Punkt `(3, 4)` jest środkiem odcinka między pozostałymi punktami. Plik wynikowy miałby postać:\n\n```text\n2\n2\n[((1, 2), (3, 4), (5, 6))]\n```\n\nWłaściwy raport oblicz z pliku i dla boku 10. Nie przepisuj danych do kodu i nie nadpisuj pliku wejściowego."
+      }
+    ]
+  }
+}

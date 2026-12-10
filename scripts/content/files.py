@@ -8,7 +8,8 @@ SOURCE_FILES = {
     5: [(2024, n) for n in ["skrot_przyklad.txt", "skrot2_przyklad.txt", "skrot.txt", "skrot2.txt"]],
     8: [(2024, "liczby_przyklad.txt"), (2024, "liczby.txt")],
     10: [(2025, "symbole_przyklad.txt"), (2025, "symbole.txt")],
-    12: [(2025, "dron_przyklad.txt"), (2025, "dron.txt")],
+    12: [(2025, "symbole_przyklad.txt"), (2025, "symbole.txt"),
+         (2025, "dron_przyklad.txt"), (2025, "dron.txt")],
 }
 EXERCISE_FILES = {
     3: {"demo-liczby.txt": "12\n-3\n7\n"},

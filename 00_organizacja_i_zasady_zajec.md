@@ -6,7 +6,7 @@ Prowadzący: por. Jakub GRĄTKIEWICZ · jakub.gratkiewicz@wat.edu.pl.
 
 ## 1. Organizacja i przebieg zajęć
 
-Zajęcia TAL odbywają się w poniedziałki i czwartki, zasadniczo co drugi tydzień, zgodnie z harmonogramem w punkcie 2. Materiał kursu jest uporządkowany w 12 kartach pracy. Zakładamy znajomość podstaw Pythona: zmiennych, typów, warunków, pętli, funkcji i podstawowych kolekcji. Początek kursu jest powtórzeniem i uporządkowaniem tych umiejętności, a nie nauką programowania od zera.
+Zajęcia TAL odbywają się w poniedziałki i czwartki, zasadniczo co drugi tydzień, zgodnie z harmonogramem w punkcie 2. Materiał kursu jest uporządkowany w 11 podstawowych kartach pracy oraz dodatkowej karcie 05a. Zakładamy znajomość podstaw Pythona: zmiennych, typów, warunków, pętli, funkcji i podstawowych kolekcji. Początek kursu jest powtórzeniem i uporządkowaniem tych umiejętności, a nie nauką programowania od zera.
 
 Każda lekcja ma następujący schemat:
 
@@ -34,18 +34,22 @@ Nie przewiduje się sprawdzianów. Oceniane są wykonane zadania, odpowiedzi dot
 
 ## 3. Tematy kolejnych lekcji
 
-1. Powtórzenie Pythona: Jupyter, obliczenia i sterowanie.
-2. Powtórzenie: napisy, kolekcje i funkcje.
-3. Powtórzenie: samodzielna praca z plikami.
-4. Cyfry, podstawy systemów liczbowych i NWD.
-5. Matura 2024: Nieparzysty skrót krok po kroku.
-6. Sortowanie, liczności i rozkład na czynniki.
-7. Sumy prefiksowe, okna i porównywanie średnich.
-8. Matura 2024: Liczby — cztery podpunkty.
-9. Zapis pozycyjny, palindromy i siatki znaków.
-10. Matura 2025: Zapis symboliczny krok po kroku.
-11. Wektory, punkty i geometria całkowitoliczbowa.
-12. Matura 2025: Dron i kompletne rozwiązanie.
+| Karta | Temat |
+|---|---|
+| 01 | Powtórzenie Pythona: Jupyter, obliczenia i sterowanie. |
+| 02 | Powtórzenie: napisy, kolekcje i funkcje. |
+| 03 | Powtórzenie: samodzielna praca z plikami. |
+| 04 | Cyfry, podstawy systemów liczbowych i NWD. |
+| 05 | Matura 2024: Nieparzysty skrót. |
+| 05a | Parzysty skrót — dodatkowy wariant karty 05. |
+| 06 | Sortowanie, liczności i rozkład na czynniki. |
+| 07 | Sumy prefiksowe, okna i porównywanie średnich. |
+| 08 | Matura 2024: Liczby — cztery podpunkty. |
+| 09 | Zapis pozycyjny, palindromy i siatki znaków. |
+| 11 | Wektory, punkty i geometria całkowitoliczbowa. |
+| 12 | Matura 2025: Zapis symboliczny i Dron — oba zadania, 17 pkt. |
+
+Zachowano dotychczasowe numery kart. Dawna karta 10 została połączona z kartą 12; oba zadania z matury 2025 wykonujemy we wspólnej karcie 12.
 
 Materiał jest kumulatywny: umiejętności z wcześniejszych lekcji są potrzebne na kolejnych. Kurs obejmuje zadania programistyczne z dwóch dostarczonych arkuszy, nie część dotyczącą arkusza kalkulacyjnego ani baz danych.
 
